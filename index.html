@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>🥊 HAPPY BIRTHDAY PANDA - The Champion's Arena 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&family=Cinzel:wght@400;700;900&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--purple:#9933FF;--gold:#FFD700;--black:#0B0C10;--red:#FF2E93;--green:#00FF87;--cyan:#00D4FF;--glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.07);--glass-border:rgba(153,51,255,0.25);--glow-purple:rgba(153,51,255,0.4);--glow-gold:rgba(255,215,0,0.3)}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:#fff;font-family:'Inter',sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}
+
+#preloader{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--black);z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 1s,visibility 1s}
+#preloader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.heartbeat-container{position:relative}
+.heartbeat{width:90px;height:90px;background:radial-gradient(circle,var(--red),var(--purple));border-radius:50%;animation:hb 1s infinite}
+.heartbeat-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90px;height:90px;border:2px solid var(--red);border-radius:50%;animation:hbRing 1s infinite}
+@keyframes hb{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.2);opacity:1}}
+@keyframes hbRing{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(2);opacity:0}}
+#preloader p{margin-top:25px;font-family:'Orbitron',sans-serif;color:var(--purple);font-size:12px;letter-spacing:4px;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+#audioToggle{position:fixed;top:20px;right:20px;z-index:1000;width:48px;height:48px;border-radius:50%;background:var(--glass2);backdrop-filter:blur(15px);border:1px solid var(--glass-border);color:var(--gold);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s}
+#audioToggle:hover{border-color:var(--gold);box-shadow:0 0 25px var(--glow-gold);transform:scale(1.1)}
+
+#bdayCounter{position:fixed;top:20px;left:20px;z-index:1000;padding:8px 16px;background:var(--glass2);backdrop-filter:blur(15px);border:1px solid var(--glass-border);border-radius:20px;font-family:'Orbitron',sans-serif;font-size:11px;color:var(--gold);letter-spacing:1px}
+
+nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;gap:6px;padding:8px 12px;background:var(--glass2);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:30px}
+nav a{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;transition:all .3s;background:transparent;border:1px solid transparent}
+nav a:hover,nav a.active{background:rgba(153,51,255,.2);border-color:var(--purple);transform:scale(1.15)}
+@media(max-width:500px){nav{gap:4px;padding:6px 8px}nav a{width:36px;height:36px;font-size:14px}}
+
+section{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:80px 20px}
+
+#hero{text-align:center;overflow:hidden}
+.spotlight{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(ellipse,rgba(153,51,255,.12) 0%,rgba(255,46,147,.05) 30%,transparent 70%);pointer-events:none;animation:spotPulse 4s ease-in-out infinite}
+@keyframes spotPulse{0%,100%{opacity:.4;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.15)}}
+.hero-panda-wrapper{position:relative;margin-bottom:20px}
+.hero-panda{font-size:clamp(70px,18vw,140px);filter:drop-shadow(0 0 40px var(--purple));animation:pandaBounce 3s ease-in-out infinite;position:relative;z-index:2}
+@keyframes pandaBounce{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-20px) rotate(2deg)}}
+.panda-aura{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(153,51,255,.2),transparent);animation:auraGlow 2s ease-in-out infinite alternate;z-index:1}
+@keyframes auraGlow{0%{transform:translate(-50%,-50%) scale(1);opacity:.5}100%{transform:translate(-50%,-50%) scale(1.4);opacity:.2}}
+.bday-crown{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:40px;animation:crownFloat 2s ease-in-out infinite;z-index:3}
+@keyframes crownFloat{0%,100%{transform:translateX(-50%) translateY(0) rotate(-5deg)}50%{transform:translateX(-50%) translateY(-10px) rotate(5deg)}}
+.hero-badges{display:flex;gap:12px;justify-content:center;margin-bottom:25px;flex-wrap:wrap}
+.hero-badge{padding:7px 14px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:20px;font-size:12px;animation:floatBadge 4s ease-in-out infinite}
+.hero-badge:nth-child(2){animation-delay:.6s}
+.hero-badge:nth-child(3){animation-delay:1.2s}
+.hero-badge:nth-child(4){animation-delay:1.8s}
+@keyframes floatBadge{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.2rem,4.5vw,2.8rem);font-weight:900;line-height:1.3;margin-bottom:12px;background:linear-gradient(135deg,var(--gold),var(--purple),var(--red),var(--gold));background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradientShift 4s ease infinite}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero-bday{font-family:'Cinzel',serif;font-size:clamp(1.8rem,6vw,3.5rem);color:var(--gold);margin-bottom:8px;text-shadow:0 0 30px var(--glow-gold);animation:bdayPulse 2s ease-in-out infinite}
+@keyframes bdayPulse{0%,100%{transform:scale(1);text-shadow:0 0 30px var(--glow-gold)}50%{transform:scale(1.05);text-shadow:0 0 50px var(--glow-gold),0 0 80px rgba(255,215,0,.2)}}
+.hero-sub{font-size:clamp(.85rem,2vw,1.2rem);color:rgba(255,255,255,.6);margin-bottom:35px;font-weight:300;letter-spacing:1px;max-width:600px}
+.hero-age{display:inline-block;padding:5px 18px;background:linear-gradient(135deg,var(--purple),var(--red));border-radius:20px;font-family:'Orbitron',sans-serif;font-size:.8rem;margin-bottom:15px;letter-spacing:2px}
+.enter-btn{display:inline-block;padding:16px 45px;font-family:'Orbitron',sans-serif;font-size:clamp(.8rem,1.8vw,1rem);font-weight:700;color:var(--black);background:linear-gradient(135deg,var(--gold),var(--purple));border:none;border-radius:50px;cursor:pointer;text-decoration:none;transition:all .3s;position:relative;overflow:hidden;letter-spacing:2px}
+.enter-btn:hover{transform:scale(1.05);box-shadow:0 0 40px var(--glow-purple)}
+.enter-btn:active{transform:scale(.97)}
+.enter-btn::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(transparent,rgba(255,255,255,.15),transparent);transform:rotate(45deg);animation:btnShine 3s infinite}
+@keyframes btnShine{0%{left:-200%}100%{left:200%}}
+
+.glass{background:var(--glass);backdrop-filter:blur(15px);border:1px solid var(--glass-border);border-radius:20px;padding:30px;transition:all .4s}
+.glass:hover{border-color:rgba(153,51,255,.4);box-shadow:0 0 30px rgba(153,51,255,.1)}
+.section-title{font-family:'Cinzel',serif;font-size:clamp(1.4rem,4vw,2.3rem);text-align:center;margin-bottom:15px;background:linear-gradient(135deg,var(--gold),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-subtitle{text-align:center;color:rgba(255,255,255,.5);font-size:.9rem;margin-bottom:40px;max-width:500px}
+
+#countdown{padding-top:80px}
+.countdown-grid{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin-bottom:40px}
+.countdown-item{text-align:center;padding:20px 25px;min-width:90px}
+.countdown-num{font-family:'Orbitron',sans-serif;font-size:clamp(1.8rem,5vw,2.5rem);color:var(--gold);display:block}
+.countdown-label{font-size:.7rem;color:rgba(255,255,255,.4);letter-spacing:2px;margin-top:5px;font-family:'Orbitron',sans-serif}
+.bday-timeline{max-width:600px;width:100%;position:relative;padding-left:30px}
+.bday-timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--purple),var(--gold),var(--red),var(--green))}
+.timeline-item{position:relative;margin-bottom:25px;padding:20px;margin-left:15px}
+.timeline-item::before{content:'';position:absolute;left:-23px;top:25px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--purple);box-shadow:0 0 10px var(--glow-purple)}
+.timeline-year{font-family:'Orbitron',sans-serif;font-size:.75rem;color:var(--purple);margin-bottom:5px}
+.timeline-event{font-size:.9rem;color:rgba(255,255,255,.8)}
+
+#character{padding-top:80px}
+.char-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:950px;width:100%}
+@media(max-width:700px){.char-grid{grid-template-columns:1fr}.char-main{order:-1}}
+.char-main{grid-column:1/-1;text-align:center;padding:35px;position:relative;overflow:hidden}
+.char-main::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at center,rgba(153,51,255,.08),transparent);pointer-events:none}
+.char-avatar{position:relative;display:inline-block;margin-bottom:15px}
+.char-avatar-icon{font-size:70px}
+.char-level{position:absolute;bottom:-5px;right:-10px;background:linear-gradient(135deg,var(--gold),var(--purple));color:var(--black);font-family:'Orbitron',sans-serif;font-size:.6rem;padding:3px 10px;border-radius:10px;font-weight:900}
+.char-name{font-family:'Orbitron',sans-serif;font-size:clamp(1.3rem,3.5vw,2rem);color:var(--gold);margin-bottom:5px}
+.char-class{color:var(--red);font-size:.85rem;letter-spacing:2px;margin-bottom:8px;font-family:'Syne',sans-serif;font-weight:600}
+.char-titles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.char-title-badge{padding:4px 12px;border-radius:12px;font-size:.7rem;letter-spacing:1px;font-family:'Orbitron',sans-serif}
+.stat-bar{margin:10px 0;text-align:left}
+.stat-label{font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:4px;display:flex;justify-content:space-between}
+.stat-track{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;position:relative}
+.stat-fill{height:100%;border-radius:3px;transition:width 2s cubic-bezier(.25,.46,.45,.94);width:0;position:relative}
+.stat-fill::after{content:'';position:absolute;right:0;top:0;bottom:0;width:20px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3));border-radius:3px}
+.stat-fill.kindness{background:linear-gradient(90deg,var(--green),var(--gold))}
+.stat-fill.focus{background:linear-gradient(90deg,var(--red),var(--purple))}
+.stat-fill.editor{background:linear-gradient(90deg,var(--purple),var(--cyan))}
+.stat-fill.tactics{background:linear-gradient(90deg,var(--gold),var(--green))}
+.stat-fill.boxing{background:linear-gradient(90deg,var(--red),var(--gold))}
+.stat-fill.charisma{background:linear-gradient(90deg,var(--cyan),var(--purple))}
+.trophy-card{text-align:center;padding:22px;cursor:pointer;position:relative;overflow:hidden}
+.trophy-card::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.03),transparent);transition:left .5s}
+.trophy-card:hover::before{left:100%}
+.trophy-card:hover{transform:translateY(-5px)}
+.trophy-icon{font-size:36px;margin-bottom:8px;display:block}
+.trophy-title{font-family:'Orbitron',sans-serif;font-size:.75rem;color:var(--gold);margin-bottom:4px}
+.trophy-desc{font-size:.75rem;color:rgba(255,255,255,.4)}
+
+#arcade{padding-top:80px}
+.game-tabs{display:flex;gap:8px;margin-bottom:25px;flex-wrap:wrap;justify-content:center}
+.game-tab{padding:10px 20px;background:var(--glass);border:1px solid var(--glass-border);border-radius:25px;cursor:pointer;font-family:'Orbitron',sans-serif;font-size:.65rem;letter-spacing:1px;transition:all .3s;color:rgba(255,255,255,.5)}
+.game-tab.active{background:linear-gradient(135deg,var(--purple),var(--red));color:#fff;border-color:transparent;box-shadow:0 0 20px var(--glow-purple)}
+.game-tab:hover:not(.active){border-color:var(--purple)}
+.game-container{max-width:720px;width:100%;min-height:400px}
+.game-panel{display:none}
+.game-panel.active{display:block}
+.game-info{text-align:center;font-size:.8rem;color:rgba(255,255,255,.4);margin-bottom:15px;font-family:'Syne',sans-serif}
+
+#boxingArena{position:relative;width:100%;height:420px;background:linear-gradient(180deg,rgba(153,51,255,.04),rgba(255,46,147,.04));border:1px solid var(--glass-border);border-radius:20px;overflow:hidden;cursor:crosshair;touch-action:manipulation}
+.ring-ropes{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
+.ring-ropes::before,.ring-ropes::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,46,147,.3),transparent)}
+.ring-ropes::before{top:30%}
+.ring-ropes::after{top:60%}
+.punch-pad{position:absolute;width:65px;height:65px;border-radius:50%;background:radial-gradient(circle,var(--red),var(--purple));border:3px solid var(--gold);cursor:pointer;animation:padPop .25s cubic-bezier(.68,-.55,.27,1.55);display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform .1s;-webkit-user-select:none;user-select:none;box-shadow:0 0 20px var(--glow-purple)}
+@keyframes padPop{from{transform:scale(0) rotate(180deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.punch-pad:active{transform:scale(.7)}
+.punch-pad.golden{background:radial-gradient(circle,var(--gold),#FF8C00);border-color:#fff;box-shadow:0 0 30px var(--glow-gold)}
+.boxing-hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;z-index:2}
+.boxing-hud span{font-family:'Orbitron',sans-serif;font-size:.75rem;color:var(--gold);text-shadow:0 0 10px var(--glow-gold)}
+.energy-bar{position:absolute;bottom:12px;left:12px;right:12px;height:10px;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden;z-index:2}
+.energy-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold),var(--green));border-radius:5px;transition:width .3s;width:0}
+.hit-effect{position:absolute;font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:900;pointer-events:none;animation:hitFly .7s ease forwards;z-index:10}
+@keyframes hitFly{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-70px) scale(1.8)}}
+.speed-lines{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:0;background:repeating-linear-gradient(90deg,transparent,transparent 48%,rgba(255,255,255,.02) 49%,transparent 50%);animation:none}
+.speed-lines.active{opacity:1;animation:speedFlash .15s}
+@keyframes speedFlash{from{opacity:1}to{opacity:0}}
+
+#footballArena{position:relative;width:100%;height:420px;background:linear-gradient(180deg,rgba(0,255,135,.02),rgba(153,51,255,.04));border:1px solid var(--glass-border);border-radius:20px;overflow:hidden}
+.goal-posts{position:absolute;top:15px;left:50%;transform:translateX(-50%);width:280px;height:110px;border:3px solid rgba(255,255,255,.15);border-top:none;border-radius:0 0 8px 8px}
+.goal-net{position:absolute;top:15px;left:50%;transform:translateX(-50%);width:280px;height:110px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 20px),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 20px)}
+.goalkeeper{position:absolute;top:95px;width:55px;height:55px;font-size:36px;text-align:center;line-height:55px;transition:left .35s ease;filter:drop-shadow(0 0 10px rgba(0,0,0,.5))}
+.football{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:36px;cursor:pointer;transition:all .6s cubic-bezier(.2,0,.3,1);z-index:5;filter:drop-shadow(0 5px 10px rgba(0,0,0,.3))}
+.football.kicked{transition:all .5s cubic-bezier(.2,0,.3,1)}
+.aim-zone{position:absolute;top:15px;left:50%;transform:translateX(-50%);width:280px;height:110px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;z-index:3;cursor:crosshair}
+.aim-spot{border:1px solid rgba(255,255,255,.03);transition:background .2s}
+.aim-spot:hover{background:rgba(255,215,0,.08)}
+.football-score{position:absolute;top:12px;right:12px;font-family:'Orbitron',sans-serif;font-size:.85rem;color:var(--gold)}
+.football-msg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Orbitron',sans-serif;font-size:clamp(1rem,3vw,1.5rem);color:var(--gold);opacity:0;pointer-events:none;z-index:10;text-shadow:0 0 20px var(--glow-gold)}
+.football-msg.show{opacity:1;animation:msgPop .8s ease}
+@keyframes msgPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+#matchArena{max-width:480px;margin:0 auto}
+.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.match-card{aspect-ratio:1;background:var(--glass);border:2px solid var(--glass-border);border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:clamp(1.3rem,4vw,2rem);transition:all .3s;-webkit-user-select:none;user-select:none;position:relative;overflow:hidden}
+.match-card::before{content:'?';font-family:'Orbitron',sans-serif;font-size:1.2rem;color:rgba(153,51,255,.3);position:absolute}
+.match-card.flipped::before{display:none}
+.match-card .card-inner{opacity:0;transition:opacity .3s;transform:scale(.5);transition:opacity .3s,transform .3s}
+.match-card.flipped .card-inner{opacity:1;transform:scale(1)}
+.match-card.flipped{border-color:var(--purple);background:rgba(153,51,255,.08)}
+.match-card.matched{border-color:var(--green);background:rgba(0,255,135,.08);pointer-events:none}
+.match-card.matched::after{content:'✓';position:absolute;top:3px;right:6px;font-size:.6rem;color:var(--green)}
+.match-card:active{transform:scale(.92)}
+.match-hud{display:flex;justify-content:space-between;margin-bottom:12px;font-family:'Orbitron',sans-serif;font-size:.75rem;color:var(--gold)}
+
+#reflexArena{position:relative;width:100%;height:420px;background:linear-gradient(180deg,rgba(0,212,255,.03),rgba(153,51,255,.04));border:1px solid var(--glass-border);border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;touch-action:manipulation}
+.reflex-circle{width:150px;height:150px;border-radius:50%;border:3px solid var(--glass-border);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-size:1rem;color:rgba(255,255,255,.5);transition:all .3s;position:relative}
+.reflex-circle.waiting{border-color:var(--red);color:var(--red);box-shadow:0 0 30px rgba(255,46,147,.2)}
+.reflex-circle.go{border-color:var(--green);background:rgba(0,255,135,.1);color:var(--green);box-shadow:0 0 40px rgba(0,255,135,.3);transform:scale(1.1)}
+.reflex-circle.result{border-color:var(--gold);color:var(--gold)}
+.reflex-hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;font-family:'Orbitron',sans-serif;font-size:.75rem;color:var(--gold)}
+.reflex-history{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;justify-content:center}
+.reflex-time{padding:5px 12px;border-radius:10px;font-family:'Orbitron',sans-serif;font-size:.7rem;background:var(--glass);border:1px solid var(--glass-border)}
+.reflex-time.fast{border-color:var(--green);color:var(--green)}
+.reflex-time.medium{border-color:var(--gold);color:var(--gold)}
+.reflex-time.slow{border-color:var(--red);color:var(--red)}
+
+#dodgeArena{position:relative;width:100%;height:420px;background:linear-gradient(180deg,rgba(255,46,147,.03),rgba(153,51,255,.04));border:1px solid var(--glass-border);border-radius:20px;overflow:hidden;touch-action:none}
+.dodge-player{position:absolute;bottom:30px;width:40px;height:40px;font-size:30px;text-align:center;line-height:40px;transition:left .1s;z-index:5;filter:drop-shadow(0 0 10px var(--glow-purple))}
+.dodge-obstacle{position:absolute;top:-40px;width:35px;height:35px;font-size:28px;text-align:center;line-height:35px;z-index:3}
+.dodge-hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;font-family:'Orbitron',sans-serif;font-size:.75rem;color:var(--gold);z-index:10}
+.dodge-lives{display:flex;gap:3px}
+
+#sequenceArena{position:relative;width:100%;max-width:400px;margin:0 auto}
+.seq-display{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.seq-btn{aspect-ratio:1;border-radius:18px;cursor:pointer;border:2px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:2rem;transition:all .2s;-webkit-user-select:none;user-select:none}
+.seq-btn:active{transform:scale(.92)}
+.seq-btn.flash{transform:scale(1.08);border-color:#fff;box-shadow:0 0 30px currentColor}
+.seq-btn.red{background:rgba(255,46,147,.15);color:var(--red)}
+.seq-btn.blue{background:rgba(0,212,255,.15);color:var(--cyan)}
+.seq-btn.green{background:rgba(0,255,135,.15);color:var(--green)}
+.seq-btn.gold{background:rgba(255,215,0,.15);color:var(--gold)}
+.seq-hud{text-align:center;font-family:'Orbitron',sans-serif;font-size:.85rem;color:var(--gold);margin-bottom:15px}
+.seq-status{text-align:center;font-size:.85rem;color:rgba(255,255,255,.5);margin-top:15px;min-height:24px}
+
+#wishes{padding-top:80px}
+.wishes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px;max-width:1100px;width:100%;margin-bottom:30px}
+.wish-card{padding:22px;position:relative;overflow:hidden}
+.wish-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--gold),var(--red));border-radius:20px 20px 0 0}
+.wish-from{font-family:'Orbitron',sans-serif;font-size:.7rem;color:var(--gold);margin-bottom:6px;letter-spacing:1px}
+.wish-text{font-size:.85rem;color:rgba(255,255,255,.75);line-height:1.6}
+.wish-trait{display:inline-block;margin-top:8px;padding:3px 10px;background:rgba(153,51,255,.12);border-radius:10px;font-size:.7rem;color:var(--purple)}
+.wish-emoji{font-size:24px;margin-bottom:8px;display:block}
+#wishForm{max-width:500px;width:100%;display:flex;flex-direction:column;gap:10px}
+#wishForm input,#wishForm textarea{padding:12px 16px;background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;color:#fff;font-family:'Inter',sans-serif;font-size:.85rem;outline:none;transition:border-color .3s;resize:none}
+#wishForm input:focus,#wishForm textarea:focus{border-color:var(--purple);box-shadow:0 0 15px rgba(153,51,255,.1)}
+#wishForm button{padding:12px;background:linear-gradient(135deg,var(--purple),var(--red));border:none;border-radius:12px;color:#fff;font-family:'Orbitron',sans-serif;font-size:.75rem;cursor:pointer;letter-spacing:1px;transition:all .3s}
+#wishForm button:hover{transform:scale(1.02);box-shadow:0 0 25px var(--glow-purple)}
+
+.bday-fun{max-width:700px;width:100%;margin-top:40px}
+.fun-fact{padding:15px 20px;margin-bottom:10px;display:flex;align-items:flex-start;gap:12px}
+.fun-fact-icon{font-size:24px;flex-shrink:0}
+.fun-fact-text{font-size:.85rem;color:rgba(255,255,255,.7);line-height:1.5}
+.fun-fact-text strong{color:var(--gold)}
+
+#champion{padding-top:80px;text-align:center;padding-bottom:120px}
+.belt-container{position:relative;cursor:pointer;margin:25px 0}
+.belt-icon{font-size:clamp(80px,20vw,140px);filter:drop-shadow(0 0 50px var(--glow-gold));animation:beltFloat 3s ease-in-out infinite;transition:all .6s}
+@keyframes beltFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-18px) rotate(1deg)}}
+.belt-label{font-family:'Orbitron',sans-serif;font-size:.8rem;color:var(--gold);margin-top:12px;letter-spacing:2px;animation:blink 2s infinite}
+.belt-sparkles{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:200px;height:200px;pointer-events:none}
+.sparkle{position:absolute;width:4px;height:4px;background:var(--gold);border-radius:50%;animation:sparkle 2s infinite}
+@keyframes sparkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
+.belt-reveal{display:none;max-width:700px;margin:0 auto;animation:revealUp .8s ease}
+.belt-reveal.show{display:block}
+@keyframes revealUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.final-quote{font-family:'Cinzel',serif;font-size:clamp(.95rem,2.2vw,1.2rem);color:rgba(255,255,255,.85);line-height:1.9;margin-top:25px;padding:25px;border-left:3px solid var(--gold);text-align:left;position:relative}
+.final-quote::before{content:'❝';position:absolute;top:-10px;left:10px;font-size:3rem;color:rgba(255,215,0,.1)}
+.bday-cake{font-size:clamp(60px,15vw,100px);margin:20px 0;animation:cakeWobble 2s ease-in-out infinite}
+@keyframes cakeWobble{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.final-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.final-badge{padding:6px 14px;background:var(--glass);border:1px solid var(--glass-border);border-radius:15px;font-size:.75rem;font-family:'Orbitron',sans-serif}
+
+.belt-confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+
+footer{position:relative;z-index:1;text-align:center;padding:30px 20px;border-top:1px solid rgba(153,51,255,.08)}
+footer p{font-size:.75rem;color:rgba(255,255,255,.25);font-family:'Inter',sans-serif}
+
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+@keyframes shake{0%,100%{transform:translateX(0)}10%,30%,50%,70%,90%{transform:translateX(-3px)}20%,40%,60%,80%{transform:translateX(3px)}}
+.shake{animation:shake .35s ease}
+
+.floating-emojis{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:998;overflow:hidden}
+.float-emoji{position:absolute;bottom:-50px;font-size:24px;animation:emojiFloat linear forwards;opacity:.6}
+@keyframes emojiFloat{0%{transform:translateY(0) rotate(0deg);opacity:.6}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+
+@media(max-width:600px){
+section{padding:60px 12px}
+.glass{padding:18px;border-radius:16px}
+.char-grid{gap:12px}
+#boxingArena,#footballArena,#reflexArena,#dodgeArena{height:360px}
+.punch-pad{width:52px;height:52px;font-size:20px}
+.goal-posts,.goal-net,.aim-zone{width:220px;height:90px}
+.reflex-circle{width:120px;height:120px}
+.wishes-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="preloader">
+<div class="heartbeat-container">
+<div class="heartbeat"></div>
+<div class="heartbeat-ring"></div>
+</div>
+<p>ENTERING THE RING...</p>
+</div>
+
+<canvas id="particles"></canvas>
+
+<div class="floating-emojis" id="floatingEmojis"></div>
+
+<button id="audioToggle" title="Toggle Music">🔇</button>
+<audio id="bgMusic" loop preload="auto"><source src="1.mp3" type="audio/mpeg"></audio>
+
+<div id="bdayCounter">🎂 BIRTHDAY MODE</div>
+
+<nav id="mainNav">
+<a href="#hero" title="Home">🏠</a>
+<a href="#countdown" title="Countdown">⏰</a>
+<a href="#character" title="Profile">🐼</a>
+<a href="#arcade" title="Games">🎮</a>
+<a href="#wishes" title="Wishes">💌</a>
+<a href="#champion" title="Trophy">🏆</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+<div class="spotlight"></div>
+<div class="hero-panda-wrapper">
+<div class="bday-crown">👑</div>
+<div class="panda-aura"></div>
+<div class="hero-panda">🐼</div>
+</div>
+<div class="hero-badges">
+<span class="hero-badge">✨ AURA</span>
+<span class="hero-badge">🏴‍☠️ PIRATE</span>
+<span class="hero-badge">👑 CROWN</span>
+<span class="hero-badge">🎂 BIRTHDAY</span>
+</div>
+<div class="hero-bday">🎉 HAPPY BIRTHDAY! 🎉</div>
+<div class="hero-age">🎂 LEVEL UP!</div>
+<h1 class="hero-title">THE CHAMPION OF THE RING<br>PANDA LEVELS UP TODAY! 🏴‍☠️🐼</h1>
+<p class="hero-sub">Focused. Respectful. Savage. Kind-hearted. Today we celebrate the legend who's destined for the State Championship! 🥊</p>
+<a href="#countdown" class="enter-btn" id="enterBtn">ENTER THE ARENA 🥊</a>
+</section>
+
+<!-- COUNTDOWN / BIRTHDAY TIMELINE -->
+<section id="countdown">
+<h2 class="section-title fade-in">⏰ THE CHAMPION'S JOURNEY</h2>
+<p class="section-subtitle fade-in">Every great fighter has a story. Here's yours, Panda.</p>
+<div class="countdown-grid fade-in">
+<div class="glass countdown-item"><span class="countdown-num" id="cdDays">00</span><span class="countdown-label">DAYS</span></div>
+<div class="glass countdown-item"><span class="countdown-num" id="cdHours">00</span><span class="countdown-label">HOURS</span></div>
+<div class="glass countdown-item"><span class="countdown-num" id="cdMins">00</span><span class="countdown-label">MINS</span></div>
+<div class="glass countdown-item"><span class="countdown-num" id="cdSecs">00</span><span class="countdown-label">TO STATE</span></div>
+</div>
+<div class="bday-timeline fade-in">
+<div class="glass timeline-item">
+<div class="timeline-year">🌟 THE BEGINNING</div>
+<div class="timeline-event">A legend was born. The world didn't know yet, but a <strong style="color:var(--gold)">champion</strong> had arrived.</div>
+</div>
+<div class="glass timeline-item">
+<div class="timeline-year">🥊 FIRST GLOVES</div>
+<div class="timeline-event">Stepped into the ring for the first time. The <strong style="color:var(--red)">fire</strong> was lit. No turning back.</div>
+</div>
+<div class="glass timeline-item">
+<div class="timeline-year">🏅 DISTRICT CHAMPION</div>
+<div class="timeline-event">Won the <strong style="color:var(--gold)">District Championship</strong>. The whole arena felt the power of the Panda.</div>
+</div>
+<div class="glass timeline-item">
+<div class="timeline-year">🎮 SAVAGE ERA</div>
+<div class="timeline-event">Built a community. Became the heart of <strong style="color:var(--purple)">.gg/savage</strong>. Editor, leader, friend.</div>
+</div>
+<div class="glass timeline-item">
+<div class="timeline-year">🎯 FEB 2026 - STATE CHAMPIONSHIP</div>
+<div class="timeline-event">The next chapter. <strong style="color:var(--green)">State Trophy</strong> incoming. The Panda doesn't stop. 🏆</div>
+</div>
+</div>
+</section>
+
+<!-- CHARACTER CARD -->
+<section id="character">
+<h2 class="section-title fade-in">⚔️ THE FIGHTER'S CHARACTER CARD</h2>
+<p class="section-subtitle fade-in">RPG stats of the Birthday Champion</p>
+<div class="char-grid">
+<div class="glass char-main fade-in">
+<div class="char-avatar">
+<div class="char-avatar-icon">🐼🥊</div>
+<span class="char-level">BIRTHDAY LVL UP!</span>
+</div>
+<h3 class="char-name">ROHAN / PANDA 🏴‍☠️</h3>
+<p class="char-class">SAVAGE PIRATE & DISTRICT BOXING CHAMP</p>
+<div class="char-titles">
+<span class="char-title-badge" style="background:rgba(255,46,147,.15);color:var(--red)">🥊 BOXER</span>
+<span class="char-title-badge" style="background:rgba(153,51,255,.15);color:var(--purple)">🎬 EDITOR</span>
+<span class="char-title-badge" style="background:rgba(0,255,135,.15);color:var(--green)">⚽ FOOTBALLER</span>
+<span class="char-title-badge" style="background:rgba(255,215,0,.15);color:var(--gold)">🎮 GAMER</span>
+</div>
+<div class="stat-bar"><div class="stat-label"><span>🛡️ Kindness & Respect</span><span>MAX</span></div><div class="stat-track"><div class="stat-fill kindness" data-width="100"></div></div></div>
+<div class="stat-bar"><div class="stat-label"><span>🎯 Focus & Determination</span><span>100/100</span></div><div class="stat-track"><div class="stat-fill focus" data-width="100"></div></div></div>
+<div class="stat-bar"><div class="stat-label"><span>🎬 Editor's Vision</span><span>S-TIER</span></div><div class="stat-track"><div class="stat-fill editor" data-width="95"></div></div></div>
+<div class="stat-bar"><div class="stat-label"><span>⚽ Pitch & Arena Tactics</span><span>MASTER</span></div><div class="stat-track"><div class="stat-fill tactics" data-width="92"></div></div></div>
+<div class="stat-bar"><div class="stat-label"><span>🥊 Boxing Power</span><span>DEVASTATING</span></div><div class="stat-track"><div class="stat-fill boxing" data-width="98"></div></div></div>
+<div class="stat-bar"><div class="stat-label"><span>💜 Charisma & Aura</span><span>INFINITE</span></div><div class="stat-track"><div class="stat-fill charisma" data-width="100"></div></div></div>
+</div>
+<div class="glass trophy-card fade-in" data-glow="#FF2E93"><span class="trophy-icon">🥇</span><div class="trophy-title">DISTRICT BOXING MEDAL</div><div class="trophy-desc">Champion of the District Ring</div></div>
+<div class="glass trophy-card fade-in" data-glow="#9933FF"><span class="trophy-icon">⚡</span><div class="trophy-title">NINJA HEADBAND</div><div class="trophy-desc">Konoha's Hidden Boxer</div></div>
+<div class="glass trophy-card fade-in" data-glow="#FFD700"><span class="trophy-icon">🪄</span><div class="trophy-title">HOGWARTS LETTER</div><div class="trophy-desc">Accepted — House of Champions</div></div>
+<div class="glass trophy-card fade-in" data-glow="#00FF87"><span class="trophy-icon">🎮</span><div class="trophy-title">SAVAGE CO-OWNER</div><div class="trophy-desc">.gg/savage Representation</div></div>
+<div class="glass trophy-card fade-in" data-glow="#00D4FF"><span class="trophy-icon">🎂</span><div class="trophy-title">BIRTHDAY CHAMPION</div><div class="trophy-desc">Leveled Up Today!</div></div>
+<div class="glass trophy-card fade-in" data-glow="#FF2E93"><span class="trophy-icon">❤️</span><div class="trophy-title">HEART OF GOLD</div><div class="trophy-desc">Always helps everyone</div></div>
+</div>
+</section>
+
+<!-- ARCADE -->
+<section id="arcade">
+<h2 class="section-title fade-in">🎮 THE PANDA ARCADE</h2>
+<p class="section-subtitle fade-in">Birthday Edition — 6 Games to test the Champion!</p>
+<div class="game-tabs fade-in">
+<div class="game-tab active" data-game="boxing">🥊 DEMPSEY ROLL</div>
+<div class="game-tab" data-game="football">⚽ STRIKER</div>
+<div class="game-tab" data-game="match">🧩 CARD MATCH</div>
+<div class="game-tab" data-game="reflex">⚡ REFLEX TEST</div>
+<div class="game-tab" data-game="dodge">🏃 DODGE MASTER</div>
+<div class="game-tab" data-game="sequence">🧠 MEMORY COMBO</div>
+</div>
+<div class="game-container fade-in">
+
+<!-- Boxing -->
+<div class="game-panel active" id="boxingGame">
+<p class="game-info">Tap the glowing punch pads! 🥊 Golden pads = 3x points! Build a 30-combo to unlock champion energy!</p>
+<div class="glass" style="padding:12px">
+<div id="boxingArena">
+<div class="ring-ropes"></div>
+<div class="speed-lines" id="speedLines"></div>
+<div class="boxing-hud"><span id="boxCombo">COMBO: 0</span><span id="boxTimer">30s</span><span id="boxScore">SCORE: 0</span></div>
+<div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
+</div>
+<div style="text-align:center;margin-top:12px"><button class="enter-btn" style="padding:10px 28px;font-size:.7rem" id="startBoxing">START ROUND 🔔</button></div>
+</div>
+</div>
+
+<!-- Football -->
+<div class="game-panel" id="footballGame">
+<p class="game-info">Aim for the goal corners! Avoid the keeper! 🧤 Score 3/5 to win the birthday cup!</p>
+<div class="glass" style="padding:12px">
+<div id="footballArena">
+<div class="football-score">GOALS: <span id="goalCount">0</span>/5 | KICKS: <span id="kickCount">0</span>/5</div>
+<div class="goal-net"></div>
+<div class="goal-posts"><div class="goalkeeper" id="goalkeeper">🧤</div></div>
+<div class="aim-zone" id="aimZone">
+<div class="aim-spot" data-pos="tl"></div><div class="aim-spot" data-pos="tc"></div><div class="aim-spot" data-pos="tr"></div>
+<div class="aim-spot" data-pos="bl"></div><div class="aim-spot" data-pos="bc"></div><div class="aim-spot" data-pos="br"></div>
+</div>
+<div class="football" id="football">⚽</div>
+<div class="football-msg" id="footballMsg"></div>
+</div>
+<div style="text-align:center;margin-top:12px"><button class="enter-btn" style="padding:10px 28px;font-size:.7rem" id="resetFootball">NEW MATCH ⚽</button></div>
+</div>
+</div>
+
+<!-- Match -->
+<div class="game-panel" id="matchGame">
+<p class="game-info">Find all matching pairs! Fewer moves = more aura! 🧩</p>
+<div class="glass" style="padding:12px">
+<div id="matchArena">
+<div class="match-hud"><span id="matchMoves">MOVES: 0</span><span id="matchTimer">0s</span><span id="matchPairs">PAIRS: 0/8</span></div>
+<div class="match-grid" id="matchGrid"></div>
+</div>
+<div style="text-align:center;margin-top:12px"><button class="enter-btn" style="padding:10px 28px;font-size:.7rem" id="resetMatch">SHUFFLE 🔄</button></div>
+</div>
+</div>
+
+<!-- Reflex -->
+<div class="game-panel" id="reflexGame">
+<p class="game-info">Wait for GREEN then TAP as fast as possible! ⚡ Test your boxing reflexes!</p>
+<div class="glass" style="padding:12px">
+<div id="reflexArena">
+<div class="reflex-hud"><span id="reflexBest">BEST: ---</span><span id="reflexAvg">AVG: ---</span></div>
+<div class="reflex-circle" id="reflexCircle">TAP TO START</div>
+<div class="reflex-history" id="reflexHistory"></div>
+</div>
+</div>
+</div>
+
+<!-- Dodge -->
+<div class="game-panel" id="dodgeGame">
+<p class="game-info">Move Panda left/right to dodge falling obstacles! 🏃 Survive as long as you can!</p>
+<div class="glass" style="padding:12px">
+<div id="dodgeArena">
+<div class="dodge-hud">
+<span id="dodgeScore">SCORE: 0</span>
+<span class="dodge-lives" id="dodgeLives">❤️❤️❤️</span>
+</div>
+<div class="dodge-player" id="dodgePlayer">🐼</div>
+</div>
+<div style="text-align:center;margin-top:12px">
+<button class="enter-btn" style="padding:10px 28px;font-size:.7rem" id="startDodge">START DODGING 🏃</button>
+</div>
+</div>
+</div>
+
+<!-- Sequence -->
+<div class="game-panel" id="sequenceGame">
+<p class="game-info">Watch the pattern, then repeat it! 🧠 How far can your memory go?</p>
+<div class="glass" style="padding:12px">
+<div id="sequenceArena">
+<div class="seq-hud">ROUND: <span id="seqRound">0</span> | BEST: <span id="seqBest">0</span></div>
+<div class="seq-display">
+<div class="seq-btn red" data-color="red">🥊</div>
+<div class="seq-btn blue" data-color="blue">⚡</div>
+<div class="seq-btn green" data-color="green">🐼</div>
+<div class="seq-btn gold" data-color="gold">👑</div>
+</div>
+<div class="seq-status" id="seqStatus">Tap any button to start!</div>
+<div style="text-align:center;margin-top:12px"><button class="enter-btn" style="padding:10px 28px;font-size:.7rem" id="startSequence">START MEMORY 🧠</button></div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- WISHES -->
+<section id="wishes">
+<h2 class="section-title fade-in">📜 THE HOGWARTS & KONOHA SCROLLS</h2>
+<p class="section-subtitle fade-in">Birthday wishes from the guild, the village, and beyond 💌</p>
+<div class="wishes-grid" id="wishesGrid">
+<div class="glass wish-card fade-in">
+<span class="wish-emoji">🏴‍☠️</span>
+<div class="wish-from">THE SAVAGE CREW</div>
+<div class="wish-text">Panda, you're the backbone of our server. Your kindness and respect for everyone is unmatched. State Championship is YOURS! 🥊 Happy Birthday legend!</div>
+<span class="wish-trait">💪 Determination</span>
+</div>
+<div class="glass wish-card fade-in">
+<span class="wish-emoji">🎮</span>
+<div class="wish-from">DISCORD FAM</div>
+<div class="wish-text">From editing fire logos to landing perfect combos — you do it all with a smile. May this year bring you even more W's! Happy Birthday Champ! 🎂</div>
+<span class="wish-trait">🎬 Creativity</span>
+</div>
+<div class="glass wish-card fade-in">
+<span class="wish-emoji">🍥</span>
+<div class="wish-from">TEAM KONOHA</div>
+<div class="wish-text">Your ninja way: never give up, always be kind, train harder than anyone. Feb 2026, State Trophy comes HOME. Believe it! Happy Birthday! 🎉</div>
+<span class="wish-trait">🛡️ Kindness</span>
+</div>
+<div class="glass wish-card fade-in">
+<span class="wish-emoji">🪄</span>
+<div class="wish-from">HOGWARTS ALUMNI</div>
+<div class="wish-text">Dear Mr. Panda, your acceptance to the Champions House is confirmed. Your spell? Turning hard work into gold. Have a magical birthday! ✨</div>
+<span class="wish-trait">⭐ Magic</span>
+</div>
+<div class="glass wish-card fade-in">
+<span class="wish-emoji">🥊</span>
+<div class="wish-from">COACH & TRAINING SQUAD</div>
+<div class="wish-text">Rohan, your discipline in the ring is unmatched. You train like a beast but stay humble like a true champion. The state title has your name on it! 💪🎂</div>
+<span class="wish-trait">🔥 Discipline</span>
+</div>
+<div class="glass wish-card fade-in">
+<span class="wish-emoji">⚽</span>
+<div class="wish-from">THE FOOTBALL SQUAD</div>
+<div class="wish-text">Whether on the pitch or in the ring, you give 110% every single time. Happy Birthday to our MVP! May you score nothing but goals this year! 🎯</div>
+<span class="wish-trait">🏃 Athletic Spirit</span>
+</div>
+<div class="glass wish-card fade-in">
+<span class="wish-emoji">💜</span>
+<div class="wish-from">THE AURA COUNCIL</div>
+<div class="wish-text">Your aura is literally unmatched. The way you carry yourself — kind to everyone, focused on your goals, savage when needed. The real definition of a champion. HBD! 👑</div>
+<span class="wish-trait">✨ Aura +∞</span>
+</div>
+<div class="glass wish-card fade-in">
+<span class="wish-emoji">📚</span>
+<div class="wish-from">WIMPY KID FAN CLUB</div>
+<div class="wish-text">Unlike Greg Heffley, you actually have your life together 😂 You're kind, driven, and basically the main character. Happy Birthday Panda! 🎂</div>
+<span class="wish-trait">📖 Main Character</span>
+</div>
+</div>
+
+<div class="bday-fun fade-in">
+<h3 style="font-family:'Orbitron',sans-serif;font-size:1rem;color:var(--gold);margin-bottom:15px;text-align:center">🎂 BIRTHDAY FUN FACTS</h3>
+<div class="glass fun-fact"><span class="fun-fact-icon">🥊</span><div class="fun-fact-text">Panda's <strong>Dempsey Roll</strong> reaction time is faster than 95% of normal humans. True boxer instincts!</div></div>
+<div class="glass fun-fact"><span class="fun-fact-icon">🐼</span><div class="fun-fact-text">Did you know? Pandas are one of the <strong>most peaceful yet powerful</strong> animals — just like Rohan. Kind but savage when needed.</div></div>
+<div class="glass fun-fact"><span class="fun-fact-icon">🎬</span><div class="fun-fact-text">Rohan has edited more logos and videos than most professional studios. His <strong>Editor's Vision</strong> is literally S-Tier.</div></div>
+<div class="glass fun-fact"><span class="fun-fact-icon">🏆</span><div class="fun-fact-text"><strong>Feb 2026</strong> — The State Championship awaits. The entire Savage Guild is behind you, Champ! The trophy already has your name on it.</div></div>
+<div class="glass fun-fact"><span class="fun-fact-icon">❤️</span><div class="fun-fact-text">Everyone who knows Rohan says the same thing: he's the <strong>most respectful and kind person</strong> they've ever met. That's real champion energy.</div></div>
+</div>
+
+<form id="wishForm" class="fade-in" style="margin-top:30px">
+<h3 style="font-family:'Orbitron',sans-serif;font-size:.85rem;color:var(--gold);text-align:center;margin-bottom:5px">💌 SEND A VICTORY WISH</h3>
+<input type="text" id="wishName" placeholder="Your Name / Alias" maxlength="30" required>
+<textarea id="wishMsg" placeholder="Write your birthday wish for the Champ..." rows="3" maxlength="250" required></textarea>
+<button type="submit">+ SEND BIRTHDAY WISH 🎂🏆</button>
+</form>
+</section>
+
+<!-- CHAMPION BELT -->
+<section id="champion">
+<h2 class="section-title fade-in">🏆 THE CHAMPION'S BELT</h2>
+<p class="section-subtitle fade-in">The ultimate birthday prize awaits...</p>
+<div class="belt-container fade-in" id="beltContainer">
+<div class="belt-sparkles">
+<div class="sparkle" style="top:10%;left:20%;animation-delay:0s"></div>
+<div class="sparkle" style="top:30%;left:80%;animation-delay:.5s"></div>
+<div class="sparkle" style="top:70%;left:15%;animation-delay:1s"></div>
+<div class="sparkle" style="top:50%;left:85%;animation-delay:1.5s"></div>
+<div class="sparkle" style="top:80%;left:50%;animation-delay:.7s"></div>
+</div>
+<div class="belt-icon" id="beltIcon">🏆</div>
+<div class="belt-label">TAP TO CLAIM YOUR BIRTHDAY CHAMPIONSHIP TITLE 🎂</div>
+</div>
+<div class="belt-reveal" id="beltReveal">
+<div class="glass" style="padding:35px;text-align:center">
+<div class="bday-cake">🎂</div>
+<div style="font-size:40px;margin-bottom:15px">🎉🥊🐼👑🎉</div>
+<h3 style="font-family:'Orbitron',sans-serif;font-size:clamp(1.1rem,3vw,1.6rem);color:var(--gold);margin-bottom:20px;line-height:1.4">🏆 BIRTHDAY CHAMPIONSHIP<br>TITLE CLAIMED! 🏆</h3>
+<div class="final-quote">
+"To the guy who is as kind as he is tough, who respects everyone and works relentlessly for his goals — you are a rare breed, Rohan. Not everyone can be a champion in the ring AND a champion of hearts.<br><br>
+Your kindness lights up every server, every room, every ring you step into. Your focus is unshakeable. Your determination is legendary.<br><br>
+May this birthday bring you closer to that <span style="color:var(--gold)">State Trophy</span>, closer to your biggest dreams, and fill your life with the same joy you bring to everyone around you.<br><br>
+<span style="color:var(--gold);font-size:1.3em;font-family:'Orbitron',sans-serif">Happy Birthday, Rohan! 🎂🥊🏴‍☠️🐼</span><br><br>
+The Savage Guild stands behind you. Always. 💜"
+</div>
+<div class="final-badges">
+<span class="final-badge">🥊 District Champ</span>
+<span class="final-badge">🎂 Birthday Legend</span>
+<span class="final-badge">👑 State Bound</span>
+<span class="final-badge">💜 Aura King</span>
+<span class="final-badge">🏴‍☠️ Savage Forever</span>
+</div>
+<div style="margin-top:25px;font-size:.8rem;color:rgba(255,255,255,.4)">— From everyone who believes in the Panda Champion 🐼💜</div>
+</div>
+</div>
+<canvas class="belt-confetti" id="confettiCanvas"></canvas>
+</section>
+
+<footer>
+<p>Built with 💜 for the Birthday Champ | .gg/savage | 🥊 Road to State 2026 | 🎂 Happy Birthday Rohan!</p>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+
+// ========== PRELOADER ==========
+window.addEventListener('load',()=>setTimeout(()=>$('#preloader').classList.add('hidden'),1800));
+
+// ========== PARTICLES ==========
+(function(){
+const c=$('#particles'),ctx=c.getContext('2d');let w,h,ps=[];
+function resize(){w=c.width=innerWidth;h=c.height=innerHeight}
+resize();addEventListener('resize',resize);
+class P{constructor(){this.r()}
+r(){this.x=Math.random()*w;this.y=Math.random()*h;this.s=Math.random()*2+.5;this.vx=(Math.random()-.5)*.25;this.vy=(Math.random()-.5)*.25;this.a=Math.random()*.4+.1;this.c=['#9933FF','#FFD700','#FF2E93','#00FF87','#00D4FF'][~~(Math.random()*5)]}
+u(){this.x+=this.vx;this.y+=this.vy;(this.x<0||this.x>w||this.y<0||this.y>h)&&this.r()}
+d(){ctx.beginPath();ctx.arc(this.x,this.y,this.s,0,6.28);ctx.fillStyle=this.c;ctx.globalAlpha=this.a;ctx.fill();ctx.globalAlpha=1}}
+const n=Math.min(50,~~(w*h/18000));
+for(let i=0;i<n;i++)ps.push(new P());
+(function loop(){ctx.clearRect(0,0,w,h);ps.forEach(p=>{p.u();p.d()});requestAnimationFrame(loop)})();
+})();
+
+// ========== FLOATING BIRTHDAY EMOJIS ==========
+(function(){
+const container=$('#floatingEmojis');
+const emojis=['🎂','🎉','🎈','🥊','⭐','💜','🎁','👑','🐼','🏆','🎊','✨'];
+setInterval(()=>{
+if(document.hidden)return;
+const el=document.createElement('div');
+el.className='float-emoji';
+el.textContent=emojis[~~(Math.random()*emojis.length)];
+el.style.left=Math.random()*100+'%';
+el.style.animationDuration=(6+Math.random()*6)+'s';
+el.style.fontSize=(16+Math.random()*16)+'px';
+container.appendChild(el);
+setTimeout(()=>el.remove(),12000);
+},1500);
+})();
+
+// ========== AUDIO ==========
+const music=$('#bgMusic'),audioBtn=$('#audioToggle');let mp=false;
+function toggleM(){if(mp){music.pause();audioBtn.textContent='🔇'}else{music.play().catch(()=>{});audioBtn.textContent='🔊'}mp=!mp}
+audioBtn.onclick=toggleM;
+document.addEventListener('click',function f(){if(!mp)toggleM();document.removeEventListener('click',f)},{once:true});
+
+// ========== ENTER BTN SHAKE ==========
+$('#enterBtn').onclick=()=>{document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),350)};
+
+// ========== COUNTDOWN TO STATE (Feb 2026) ==========
+(function(){
+const target=new Date('2026-02-01T00:00:00').getTime();
+function update(){
+const now=Date.now(),diff=Math.max(0,target-now);
+$('#cdDays').textContent=~~(diff/864e5);
+$('#cdHours').textContent=~~((diff%864e5)/36e5);
+$('#cdMins').textContent=~~((diff%36e5)/6e4);
+$('#cdSecs').textContent=~~((diff%6e4)/1e3);
+}
+update();setInterval(update,1000);
+})();
+
+// ========== SCROLL ANIMATIONS ==========
+const obs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');
+if(e.target.closest('#character'))$$('.stat-fill').forEach(b=>b.style.width=b.dataset.width+'%')}})
+},{threshold:.12});
+$$('.fade-in').forEach(el=>obs.observe(el));
+
+// ========== NAV ACTIVE ==========
+const sections=$$('section');
+const navLinks=$$('nav a');
+addEventListener('scroll',()=>{
+let current='';
+sections.forEach(s=>{if(scrollY>=s.offsetTop-200)current=s.id});
+navLinks.forEach(l=>{l.classList.toggle('active',l.getAttribute('href')==='#'+current)});
+});
+
+// ========== TROPHY HOVER ==========
+$$('.trophy-card').forEach(c=>{
+c.onmouseenter=()=>{c.style.borderColor=c.dataset.glow;c.style.boxShadow=`0 0 25px ${c.dataset.glow}40`};
+c.onmouseleave=()=>{c.style.borderColor='';c.style.boxShadow=''};
+});
+
+// ========== GAME TABS ==========
+$$('.game-tab').forEach(t=>{
+t.onclick=()=>{$$('.game-tab').forEach(x=>x.classList.remove('active'));$$('.game-panel').forEach(x=>x.classList.remove('active'));
+t.classList.add('active');$(`#${t.dataset.game}Game`).classList.add('active')};
+});
+
+// ========== BOXING GAME ==========
+(function(){
+const arena=$('#boxingArena'),comboEl=$('#boxCombo'),scoreEl=$('#boxScore'),energyEl=$('#energyFill'),timerEl=$('#boxTimer'),speedL=$('#speedLines');
+let combo=0,score=0,energy=0,active=false,timer=null,gameTimer=null,timeLeft=30;
+const words=['BAM!','POW!','SWOOSH!','CRACK!','BOOM!','SMASH!','KO!','DEMPSEY!'];
+const colors=['#FFD700','#FF2E93','#00FF87','#00D4FF','#9933FF'];
+function spawn(){
+if(!active)return;
+const pad=document.createElement('div');
+pad.className='punch-pad';
+const golden=Math.random()<.15;
+if(golden){pad.classList.add('golden');pad.textContent='👑'}else{pad.textContent='🥊'}
+const mw=arena.clientWidth-75,mh=arena.clientHeight-110;
+pad.style.left=Math.max(5,Math.random()*mw)+'px';
+pad.style.top=(35+Math.random()*mh)+'px';
+pad.onclick=e=>{
+e.stopPropagation();
+const pts=golden?combo*30:combo*10;combo++;score+=Math.max(pts,10);energy=Math.min(100,energy+(golden?8:3));
+comboEl.textContent='COMBO: '+combo;scoreEl.textContent='SCORE: '+score;energyEl.style.width=energy+'%';
+speedL.classList.add('active');setTimeout(()=>speedL.classList.remove('active'),150);
+const hit=document.createElement('div');hit.className='hit-effect';
+hit.textContent=golden?'⭐ '+score+'pts!':words[~~(Math.random()*words.length)];
+hit.style.color=colors[~~(Math.random()*colors.length)];
+hit.style.left=pad.style.left;hit.style.top=pad.style.top;
+arena.appendChild(hit);setTimeout(()=>hit.remove(),700);pad.remove();
+if(combo>=30&&energy>=90){showBoxWin()}
+};
+arena.appendChild(pad);
+setTimeout(()=>{if(pad.parentNode){pad.remove();if(combo>0){combo=Math.max(0,combo-Math.ceil(combo/3));comboEl.textContent='COMBO: '+combo}}},1600);
+}
+function showBoxWin(){
+active=false;clearInterval(timer);clearInterval(gameTimer);
+const m=document.createElement('div');m.className='hit-effect';
+m.style.cssText='left:50%;top:50%;transform:translate(-50%,-50%);font-size:1.3rem;color:#00FF87;white-space:nowrap';
+m.textContent='🏆 STATE CHAMPION ENERGY MAX! 🏆';
+arena.appendChild(m);setTimeout(()=>m.remove(),3000);
+}
+$('#startBoxing').onclick=()=>{
+if(active)return;active=true;combo=0;score=0;energy=0;timeLeft=30;
+comboEl.textContent='COMBO: 0';scoreEl.textContent='SCORE: 0';energyEl.style.width='0%';timerEl.textContent='30s';
+arena.querySelectorAll('.punch-pad,.hit-effect').forEach(e=>e.remove());
+timer=setInterval(spawn,700);
+gameTimer=setInterval(()=>{timeLeft--;timerEl.textContent=timeLeft+'s';if(timeLeft<=0){active=false;clearInterval(timer);clearInterval(gameTimer)}},1000);
+};
+})();
+
+// ========== FOOTBALL GAME ==========
+(function(){
+const gk=$('#goalkeeper'),ball=$('#football'),msg=$('#footballMsg'),goalEl=$('#goalCount'),kickEl=$('#kickCount');
+let goals=0,kicks=0,max=5,canKick=true;
+const gkPositions=[20,60,100,140,190];
+function moveGK(){gk.style.left=gkPositions[~~(Math.random()*gkPositions.length)]+'px'}
+setInterval(moveGK,900);moveGK();
+$$('.aim-spot').forEach(spot=>{
+spot.onclick=()=>{
+if(!canKick||kicks>=max)return;canKick=false;kicks++;kickEl.textContent=kicks;
+const pos=spot.dataset.pos;
+const aimMap={tl:'-100px,15px',tc:'0px,15px',tr:'100px,15px',bl:'-80px,60px',bc:'0px,60px',br:'80px,60px'};
+const[ax,ay]=aimMap[pos].split(',');
+ball.style.transform=`translate(calc(-50% + ${ax}), -350px) scale(.6)`;
+const gkX=parseInt(gk.style.left),col=pos[1];
+let gkZone='c';if(gkX<70)gkZone='l';else if(gkX>130)gkZone='r';
+const aimCol=col==='l'?'l':col==='r'?'r':'c';
+setTimeout(()=>{
+const saved=aimCol===gkZone&&Math.random()>.3;
+if(!saved){goals++;goalEl.textContent=goals;showMsg('⚽ GOAL! 🎉')}
+else showMsg('🧤 SAVED!');
+setTimeout(()=>{ball.style.transform='translateX(-50%)';ball.style.transition='none';
+requestAnimationFrame(()=>{ball.style.transition='all .6s cubic-bezier(.2,0,.3,1)';canKick=true});
+if(kicks>=max)setTimeout(()=>showMsg(goals>=3?'🏆 YOU WIN! HAPPY BDAY! 🎂':'💪 TRY AGAIN!'),500);
+},400);
+},600);
+};
+});
+function showMsg(t){msg.textContent=t;msg.classList.add('show');setTimeout(()=>msg.classList.remove('show'),1500)}
+$('#resetFootball').onclick=()=>{goals=0;kicks=0;goalEl.textContent='0';kickEl.textContent='0';canKick=true;ball.style.transform='translateX(-50%)'};
+})();
+
+// ========== MATCH GAME ==========
+(function(){
+const grid=$('#matchGrid'),movesEl=$('#matchMoves'),pairsEl=$('#matchPairs'),timerEl=$('#matchTimer');
+const icons=['🥊','👁️‍🗨️','⚡','🪄','🐼','⚽','🎂','👑'];
+let flipped=[],matched=0,moves=0,locked=false,startTime=0,timerInt=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=~~(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function create(){
+grid.innerHTML='';flipped=[];matched=0;moves=0;locked=false;
+movesEl.textContent='MOVES: 0';pairsEl.textContent='PAIRS: 0/8';timerEl.textContent='0s';
+clearInterval(timerInt);startTime=0;
+const cards=shuffle([...icons,...icons]);
+cards.forEach((icon,i)=>{
+const c=document.createElement('div');c.className='match-card';c.dataset.icon=icon;c.dataset.index=i;
+c.innerHTML=`<span class="card-inner">${icon}</span>`;
+c.onclick=()=>flip(c);grid.appendChild(c);
+});
+}
+function flip(card){
+if(locked||card.classList.contains('flipped')||card.classList.contains('matched'))return;
+if(!startTime){startTime=Date.now();timerInt=setInterval(()=>{timerEl.textContent=~~((Date.now()-startTime)/1000)+'s'},1000)}
+card.classList.add('flipped');flipped.push(card);
+if(flipped.length===2){moves++;movesEl.textContent='MOVES: '+moves;locked=true;
+const[a,b]=flipped;
+if(a.dataset.icon===b.dataset.icon){
+a.classList.add('matched');b.classList.add('matched');matched++;pairsEl.textContent=`PAIRS: ${matched}/8`;
+flipped=[];locked=false;
+if(matched===8){clearInterval(timerInt);
+setTimeout(()=>{spawnConfetti();
+const w=document.createElement('div');
+w.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(11,12,16,.9);z-index:9999;font-family:Orbitron,sans-serif;text-align:center;padding:20px;cursor:pointer;flex-direction:column';
+w.innerHTML=`<div style="font-size:3rem;margin-bottom:15px">🎉🐼🎂</div><div style="font-size:clamp(1rem,3vw,1.5rem);color:#FFD700;margin-bottom:10px">MATCH COMPLETE!</div><div style="font-size:clamp(.8rem,2vw,1rem);color:#9933FF">ROHAN'S AURA +10,000! ✨</div><div style="font-size:.7rem;color:rgba(255,255,255,.4);margin-top:15px">tap to close</div>`;
+w.onclick=()=>w.remove();document.body.appendChild(w);
+},300)}
+}else setTimeout(()=>{a.classList.remove('flipped');b.classList.remove('flipped');flipped=[];locked=false},700);
+}
+}
+create();$('#resetMatch').onclick=create;
+})();
+
+// ========== REFLEX GAME ==========
+(function(){
+const circle=$('#reflexCircle'),history=$('#reflexHistory'),bestEl=$('#reflexBest'),avgEl=$('#reflexAvg');
+let state='idle',startT=0,timeout=null,times=[];
+circle.onclick=()=>{
+if(state==='idle'){
+state='waiting';circle.className='reflex-circle waiting';circle.textContent='WAIT...';
+const delay=1500+Math.random()*3500;
+timeout=setTimeout(()=>{state='ready';circle.className='reflex-circle go';circle.textContent='TAP NOW!';startT=performance.now()},delay);
+}else if(state==='waiting'){
+clearTimeout(timeout);state='idle';circle.className='reflex-circle result';circle.textContent='TOO EARLY! 😤';
+setTimeout(()=>{circle.className='reflex-circle';circle.textContent='TAP TO START'},1500);
+}else if(state==='ready'){
+const time=~~(performance.now()-startT);times.push(time);state='idle';
+circle.className='reflex-circle result';circle.textContent=time+'ms';
+const tag=document.createElement('span');tag.className='reflex-time '+(time<250?'fast':time<400?'medium':'slow');
+tag.textContent=time+'ms';history.appendChild(tag);
+if(history.children.length>8)history.firstChild.remove();
+const best=Math.min(...times),avg=~~(times.reduce((a,b)=>a+b,0)/times.length);
+bestEl.textContent='BEST: '+best+'ms';avgEl.textContent='AVG: '+avg+'ms';
+setTimeout(()=>{circle.className='reflex-circle';circle.textContent='TAP TO START'},1200);
+if(time<200){circle.textContent=time+'ms 🏆 BOXER REFLEXES!'};
+}
+};
+})();
+
+// ========== DODGE GAME ==========
+(function(){
+const arena=$('#dodgeArena'),player=$('#dodgePlayer'),scoreEl=$('#dodgeScore'),livesEl=$('#dodgeLives');
+let active=false,score=0,lives=3,playerX=50,obstacles=[],animFrame=null,spawnInt=null,diff=1;
+function startGame(){
+if(active)return;active=true;score=0;lives=3;diff=1;playerX=50;obstacles=[];
+scoreEl.textContent='SCORE: 0';livesEl.innerHTML='❤️❤️❤️';
+arena.querySelectorAll('.dodge-obstacle').forEach(o=>o.remove());
+player.style.left=`calc(${playerX}% - 20px)`;
+const obsEmojis=['👊','💥','🔥','⚡','💣','☄️'];
+spawnInt=setInterval(()=>{
+const o=document.createElement('div');o.className='dodge-obstacle';
+o.textContent=obsEmojis[~~(Math.random()*obsEmojis.length)];
+o.style.left=Math.random()*90+'%';o.dataset.y=-40;
+arena.appendChild(o);obstacles.push(o);
+},Math.max(400,1000-diff*30));
+loop();
+}
+function loop(){
+if(!active)return;
+score++;diff=~~(score/100)+1;scoreEl.textContent='SCORE: '+score;
+const pLeft=playerX/100*arena.clientWidth,pRight=pLeft+40,pTop=arena.clientHeight-70;
+obstacles.forEach((o,i)=>{
+let y=parseFloat(o.dataset.y)+(2+diff*.5);o.dataset.y=y;o.style.top=y+'px';
+if(y>arena.clientHeight){o.remove();obstacles.splice(i,1);return}
+const oLeft=parseFloat(o.style.left)/100*arena.clientWidth,oRight=oLeft+35,oTop=y;
+if(oTop+35>pTop&&oTop<pTop+40&&oRight>pLeft&&oLeft<pRight){
+lives--;livesEl.innerHTML='❤️'.repeat(Math.max(0,lives));
+o.remove();obstacles.splice(i,1);
+if(lives<=0){active=false;clearInterval(spawnInt);
+const m=document.createElement('div');
+m.style.cssText='position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:Orbitron,sans-serif;font-size:1.2rem;color:#FFD700;z-index:20;text-align:center';
+m.innerHTML=`GAME OVER!<br>Score: ${score}`;arena.appendChild(m);setTimeout(()=>m.remove(),3000);
+return}
+}
+});
+animFrame=requestAnimationFrame(loop);
+}
+// Controls
+let touching=false;
+arena.addEventListener('touchmove',e=>{e.preventDefault();const t=e.touches[0];
+playerX=Math.max(5,Math.min(95,(t.clientX-arena.getBoundingClientRect().left)/arena.clientWidth*100));
+player.style.left=`calc(${playerX}% - 20px)`;},{passive:false});
+arena.addEventListener('mousemove',e=>{if(!active)return;
+playerX=Math.max(5,Math.min(95,(e.clientX-arena.getBoundingClientRect().left)/arena.clientWidth*100));
+player.style.left=`calc(${playerX}% - 20px)`;});
+addEventListener('keydown',e=>{if(!active)return;
+if(e.key==='ArrowLeft')playerX=Math.max(5,playerX-5);
+if(e.key==='ArrowRight')playerX=Math.min(95,playerX+5);
+player.style.left=`calc(${playerX}% - 20px)`;});
+$('#startDodge').onclick=startGame;
+})();
+
+// ========== SEQUENCE MEMORY GAME ==========
+(function(){
+const btns=$$('.seq-btn'),roundEl=$('#seqRound'),bestEl=$('#seqBest'),statusEl=$('#seqStatus');
+let sequence=[],playerSeq=[],round=0,best=0,playing=false,showingPattern=false;
+const colorMap={red:0,blue:1,green:2,gold:3};
+function flashBtn(idx,dur=400){
+btns[idx].classList.add('flash');
+setTimeout(()=>btns[idx].classList.remove('flash'),dur);
+}
+async function showPattern(){
+showingPattern=true;statusEl.textContent='Watch the pattern...';
+await sleep(600);
+for(let i=0;i<sequence.length;i++){
+flashBtn(sequence[i],350);await sleep(500);
+}
+showingPattern=false;statusEl.textContent='Your turn! Repeat the pattern';
+}
+function nextRound(){
+round++;roundEl.textContent=round;
+sequence.push(~~(Math.random()*4));
+playerSeq=[];showPattern();
+}
+function checkInput(idx){
+playerSeq.push(idx);
+const i=playerSeq.length-1;
+if(playerSeq[i]!==sequence[i]){
+playing=false;statusEl.textContent=`Wrong! You reached Round ${round} 🎯`;
+if(round>best){best=round;bestEl.textContent=best}
+round=0;return;
+}
+if(playerSeq.length===sequence.length){
+statusEl.textContent='Correct! 🎉';
+setTimeout(nextRound,800);
+}
+}
+btns.forEach(btn=>{
+btn.onclick=()=>{
+if(!playing||showingPattern)return;
+const idx=colorMap[btn.dataset.color];
+flashBtn(idx,200);checkInput(idx);
+};
+});
+$('#startSequence').onclick=()=>{
+if(playing)return;playing=true;sequence=[];round=0;
+statusEl.textContent='Starting...';
+nextRound();
+};
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+})();
+
+// ========== WISH FORM ==========
+$('#wishForm').onsubmit=e=>{
+e.preventDefault();
+const name=$('#wishName').value.trim(),msg=$('#wishMsg').value.trim();
+if(!name||!msg)return;
+const card=document.createElement('div');card.className='glass wish-card';
+card.style.animation='revealUp .5s ease';
+card.innerHTML=`<span class="wish-emoji">💌</span><div class="wish-from">${name.toUpperCase()}</div><div class="wish-text">${msg}</div><span class="wish-trait">🌟 Birthday Wish!</span>`;
+$('#wishesGrid').prepend(card);
+$('#wishName').value='';$('#wishMsg').value='';
+// Mini confetti burst
+spawnConfetti();
+};
+
+// ========== CHAMPION BELT ==========
+let beltClaimed=false;
+$('#beltContainer').onclick=()=>{
+if(beltClaimed)return;beltClaimed=true;
+const icon=$('#beltIcon');
+icon.style.transform='scale(1.8) rotate(10deg)';icon.style.filter='drop-shadow(0 0 80px rgba(255,215,0,.9))';
+setTimeout(()=>{$('#beltContainer').style.display='none';$('#beltReveal').classList.add('show');spawnConfetti()},700);
+};
+
+// ========== CONFETTI ==========
+function spawnConfetti(){
+const c=$('#confettiCanvas'),ctx=c.getContext('2d');
+c.width=innerWidth;c.height=innerHeight;
+const pieces=[],colors=['#9933FF','#FFD700','#FF2E93','#00FF87','#00D4FF','#fff'];
+for(let i=0;i<180;i++){
+pieces.push({x:Math.random()*c.width,y:Math.random()*c.height-c.height,
+w:Math.random()*10+4,h:Math.random()*6+2,
+vx:(Math.random()-.5)*4,vy:Math.random()*5+2,
+rot:Math.random()*360,rv:(Math.random()-.5)*12,
+color:colors[~~(Math.random()*colors.length)],a:1});
+}
+let f=0;
+(function draw(){
+ctx.clearRect(0,0,c.width,c.height);
+pieces.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;if(f>140)p.a=Math.max(0,p.a-.008);
+ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);ctx.globalAlpha=p.a;
+ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()});
+f++;if(f<280)requestAnimationFrame(draw);else ctx.clearRect(0,0,c.width,c.height)})();
+}
+</script>
+</body>
+</html>
